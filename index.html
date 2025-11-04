@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>GV Construction — Roofing • Remodeling • Construction • Framing</title>
+<meta name="description" content="Clean, light construction website with blueprint-inspired backgrounds and GV brand accents." />
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style>
+  :root{
+    --bg:#f6f7f9;      /* page background */
+    --bg-2:#eef1f4;    /* gradient stop */
+    --panel:#ffffff;   /* cards/panels */
+    --panel-2:#fafbfc;
+    --line:#e6e9ee;
+    --muted:#616975;
+    --text:#1a1d21;
+    --heading:#0e1114;
+    --brand:#c8102e;   /* GV red */
+    --brand-2:#ff1b1b;
+    --chip-bg:#fdecee;
+    --chip-br:#f7c6cc;
+    --shadow: 0 8px 28px rgba(16,24,40,.08);
+    --radius:16px;
+    --w-max:1200px;
+    --nav-h:74px;
+    --speed:300ms;
+  }
+
+  /* Base reset */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+    color:var(--text);
+    background:
+      linear-gradient(180deg,var(--bg), var(--bg-2) 55%, var(--bg) 100%);
+    line-height:1.6; letter-spacing:.2px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ===== Page-wide blueprint texture (your gv_blueprint.png) ===== */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-1;
+    background-image:url("imgs/gv_blueprint.png");
+    background-size:cover; background-position:center;
+    opacity:.2;           /* tweak 0.08–0.2 */
+    pointer-events:none;
+  }
+
+  .container{max-width:var(--w-max); margin-inline:auto; padding:0 20px}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  .tag{display:inline-block; padding:.35rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.85rem; background:#fff}
+
+  /* ===== NAV ===== */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(140%) blur(8px);
+    transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    background:rgba(255,255,255,.85);
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{ background:#fff; border-bottom:1px solid var(--line); box-shadow:0 6px 24px rgba(16,24,40,.06)}
+  .nav-inner{height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; align-items:center; gap:.75rem}
+  .brand img{height:100px; width:auto}
+
+  .nav ul{list-style:none; display:flex; gap:22px; margin:0; padding:0}
+  .nav a{color:var(--text); font-weight:650; opacity:.9; position:relative}
+  .nav a::after{content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background:linear-gradient(90deg, transparent, var(--brand), transparent); transform:scaleX(0); transform-origin:center; transition:transform .18s ease}
+  .nav a:hover{opacity:1}
+  .nav a:hover::after{transform:scaleX(1)}
+
+  .burger{display:none; width:42px; height:42px; border-radius:10px; border:1px solid var(--line); background:#fff; align-items:center; justify-content:center}
+  .burger span,.burger span::before,.burger span::after{display:block; width:18px; height:2px; background:var(--text); position:relative; transition:transform var(--speed) ease}
+  .burger span::before,.burger span::after{content:""; position:absolute; left:0}
+  .burger span::before{top:-6px}
+  .burger span::after{top:6px}
+  .menu{display:flex}
+  @media (max-width: 860px){
+    .menu{display:none; position:absolute; right:20px; top:calc(var(--nav-h) + 10px); background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow);}
+    .menu.open{display:flex; flex-direction:column; gap:10px; min-width:220px}
+    .burger{display:inline-flex}
+  }
+
+  /* ===== HERO ===== */
+  .hero{position:relative; padding: 84px 0 64px; isolation:isolate}
+  .hero .image-wrap{position:absolute; inset:0; z-index:-3; overflow:hidden; border-radius:0 0 36px 36px}
+  .hero .image-wrap img{width:100%; height:100%; object-fit:cover; filter:brightness(.86) saturate(1.05)}
+  .hero .bg{
+    position:absolute; inset:0; z-index:-2; border-radius:0 0 36px 36px;
+    background:
+      radial-gradient(1000px 340px at 75% -80px, rgba(200,16,46,.20), transparent 70%),
+      radial-gradient(900px 280px at 0% 10%, rgba(255,27,27,.12), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.4) 35%, rgba(255,255,255,0) 65%);
+  }
+  .hero .overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.35) 30%, rgba(255,255,255,0) 58%, rgba(255,255,255,.9) 92%, #fff 100%); z-index:-1}
+
+  /* ===== Add your gv_logo_style.png as a faint watermark in hero ===== */
+  .hero::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background-image:url("imgs/gv_logo_style.png");
+    background-repeat:no-repeat;
+    background-size:min(1200px, 90vw) auto;   /* scale */
+    background-position: right -80px bottom -40px; /* move as you like */
+    opacity:.08;                               /* tweak 0.05–0.15 */
+    pointer-events:none;
+  }
+
+  .hero-grid{display:grid; grid-template-columns: 1.15fr .85fr; gap:40px; align-items:center}
+  @media (max-width: 960px){.hero-grid{grid-template-columns:1fr; gap:26px}}
+
+  .eyebrow{color:var(--brand); font-weight:800; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem}
+  .h1{color:var(--heading); font-size: clamp(2rem, 5.2vw, 3.4rem); line-height:1.1; margin:.4rem 0 1rem; font-weight:900}
+  .lead{color:#374151; font-size: clamp(1rem, 1.4vw, 1.1rem)}
+
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:24px}
+  .btn{appearance:none; border:none; cursor:pointer; font-weight:800; letter-spacing:.3px; padding:14px 20px; border-radius:14px; transition:transform .06s ease, box-shadow .2s ease, background .2s ease}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; box-shadow:0 12px 26px rgba(200,16,46,.22)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#ffffff; border:1px solid var(--line); color:var(--text); box-shadow:0 2px 0 rgba(16,24,40,.02)}
+  .btn-ghost:hover{background:#f7f7f8; border-color:#d9dde3}
+
+  .stat-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; gap:14px; align-items:center; box-shadow:var(--shadow)}
+  .stat-card strong{font-size:1.6rem; color:var(--heading)}
+  .hero-points{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+  @media (max-width: 520px){.hero-points{grid-template-columns:1fr}}
+
+  /* ===== SECTIONS ===== */
+  section{padding:72px 0}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:26px}
+  .section-head h2{margin:0; font-size: clamp(1.6rem, 3.2vw, 2.1rem); color:var(--heading)}
+  .muted{color:var(--muted)}
+
+  /* ===== SERVICES ===== */
+  .services{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+  @media (max-width: 980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width: 560px){.services{grid-template-columns:1fr}}
+
+  .card{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative; overflow:hidden
+  }
+  .card .icon{
+    width:48px; height:48px; display:grid; place-items:center; border-radius:14px;
+    background:linear-gradient(135deg, rgba(200,16,46,.14), rgba(255,27,27,.08));
+    border:1px solid #f2c2c8; color:#b11226;
+  }
+  .card h3{margin:14px 0 8px; color:var(--heading)}
+  .card p{color:#3d4651}
+  .card:hover{outline:1px solid #e9b2b8}
+
+  /* ===== PORTFOLIO ===== */
+  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  @media (max-width: 1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width: 640px){.grid{grid-template-columns:1fr}}
+
+  .project{position:relative; border-radius:16px; overflow:hidden; aspect-ratio:4/3; border:1px solid var(--line); background:#fff; cursor:pointer; box-shadow:var(--shadow)}
+  .project img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease}
+  .project:hover img{transform:scale(1.03)}
+  .project .cap{position:absolute; inset:auto 0 0 0; padding:12px 14px; background:linear-gradient(180deg,transparent, rgba(0,0,0,.35) 45%, rgba(0,0,0,.65)); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .project .cap b{font-size:1rem}
+  .chip{font-size:.75rem; padding:.25rem .6rem; border:1px solid var(--chip-br); border-radius:999px; color:#7a0f1b; background:var(--chip-bg)}
+
+  /* ===== Modal ===== */
+  .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(15,23,42,.28); backdrop-filter:blur(6px); z-index:60}
+  .modal.open{display:grid}
+  .modal-card{width:min(960px, 92vw); background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 20px 40px rgba(16,24,40,.18)}
+  .modal-header{display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:#fafafb; border-bottom:1px solid var(--line)}
+  .modal-body{display:grid; grid-template-columns:1.25fr .75fr; gap:16px; padding:16px}
+  @media (max-width: 860px){.modal-body{grid-template-columns:1fr}}
+  .modal-gallery img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px}
+  .modal-thumbs{display:flex; gap:8px; margin-top:8px; overflow:auto; padding-bottom:4px}
+  .modal-thumbs img{width:84px; height:60px; object-fit:cover; border-radius:10px; opacity:.75; cursor:pointer; border:2px solid transparent}
+  .modal-thumbs img.active{opacity:1; border-color:var(--brand)}
+  .modal-info h3{margin:.4rem 0; color:var(--heading)}
+  .modal-close{background:#fff; border:1px solid var(--line); color:#1f2937; border-radius:10px; padding:8px 12px; cursor:pointer}
+  .modal-nav{position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; pointer-events:none}
+  .modal-nav button{pointer-events:auto; background:rgba(17,24,39,.35); border:1px solid rgba(255,255,255,.6); color:#fff; border-radius:50%; width:40px; height:40px}
+
+  /* ===== ABOUT with trust background ===== */
+  #about{position:relative; overflow:hidden}
+  #about::before{
+    content:"";
+    position:absolute; inset:0; z-index:-1;
+    background-image:url("imgs/gv_trust_bg.png");
+    background-repeat:no-repeat;
+    background-size:min(1400px,95vw) auto;
+    background-position:left -120px center;   /* adjust as needed */
+    opacity:.10;                               /* tweak 0.06–0.16 */
+    pointer-events:none;
+  }
+
+  .about-wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:22px}
+  @media (max-width: 960px){.about-wrap{grid-template-columns:1fr}}
+  .about-card{padding:24px; border-radius:var(--radius); border:1px solid var(--line); background:linear-gradient(180deg,var(--panel),var(--panel-2)); box-shadow:var(--shadow)}
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:10px}
+  @media (max-width: 880px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px}
+  .kpi b{font-size:1.6rem; display:block; color:var(--heading)}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  @media (max-width: 900px){.contact-grid{grid-template-columns:1fr}}
+  form{background:linear-gradient(180deg,var(--panel),var(--panel-2)); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  label{display:block; font-weight:700; margin:12px 0 6px; color:var(--heading)}
+  input,textarea{width:100%; background:#fff; border:1px solid #dfe3ea; border-radius:12px; padding:14px; color:var(--text); font-size:1rem}
+  textarea{min-height:130px; resize:vertical}
+  .inline{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .error{color:#b42318; font-size:.9rem; min-height:1.2em}
+  .success{display:none; margin-top:10px; padding:10px 12px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:10px}
+  .success.show{display:block}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1px solid var(--line); padding:28px 0 36px; color:#475467; background:#f2f4f7}
+
+  /* ===== Reveal ===== */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.show{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{transition:none}
+    .project img{transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="GV Construction home">
+        <img src="imgs/gv_logo_3.png" alt="GV Construction logo">
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="menu" id="menu" role="menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="image-wrap" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2000&auto=format&fit=crop" alt="Construction site at sunset"/>
+    </div>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <div class="container hero-grid reveal">
+      <div>
+        <span class="eyebrow">Roofing • Remodeling • Construction • Framing</span>
+        <h1 class="h1">We build with precision and pride.</h1>
+        <p class="lead">From commercial builds to residential remodels, our team delivers on-time, on-budget craftsmanship—documented through a transparent project gallery and rigorous safety standards.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#portfolio">View Projects</a>
+          <a class="btn btn-ghost" href="#contact">Request a Quote</a>
+        </div>
+        <div class="hero-points" style="margin-top:20px">
+          <div class="stat-card"><strong>250+</strong><span class="muted">Projects delivered</span></div>
+          <div class="stat-card"><strong>15yr</strong><span class="muted">Building experience</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Core Services</span>
+        <h3 style="margin:.6rem 0 1rem; color:var(--heading)">High-impact services engineered for results</h3>
+        <div class="services" style="grid-template-columns:1fr 1fr">
+          <div class="card" style="padding:16px">
+            <div class="icon" aria-hidden="true">🏠</div>
+            <h3>Roofing</h3>
+            <p>Installation, repair, and maintenance with premium materials and manufacturer warranties.</p>
+          </div>
+          <div class="card" style="padding:16px">
+            <div class="icon" aria-hidden="true">🧰</div>
+            <h3>Remodeling</h3>
+            <p>Kitchens, baths, additions, and full-home updates with dust control and clean work zones.</p>
+          </div>
+          <div class="card" style="padding:16px">
+            <div class="icon" aria-hidden="true">🏗️</div>
+            <h3>General Construction</h3>
+            <p>Ground-up builds, tenant upfits, and site coordination with licensed trade partners.</p>
+          </div>
+          <div class="card" style="padding:16px">
+            <div class="icon" aria-hidden="true">🪚</div>
+            <h3>Framing</h3>
+            <p>Structural framing and engineered solutions for residential and light commercial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services" class="container">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <span class="muted">Built for quality, safety, and schedule.</span>
+    </div>
+    <div class="services reveal">
+      <article class="card"><div class="icon">🛡️</div><h3>Certified Roofing Systems</h3><p>Asphalt, metal, and low-slope systems installed to spec with documented inspections and warranties.</p></article>
+      <article class="card"><div class="icon">🧱</div><h3>Interior & Exterior Remodeling</h3><p>From demo to final punch, we keep you updated with milestones, photo logs, and budget visibility.</p></article>
+      <article class="card"><div class="icon">📐</div><h3>Design-Assist & Precon</h3><p>Value engineering, scheduling, and scope alignment to minimize change orders and lead-time risk.</p></article>
+      <article class="card"><div class="icon">🧯</div><h3>Safety First</h3><p>Jobsite safety plans, daily toolbox talks, and third-party audits keep our teams accountable.</p></article>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="container">
+    <div class="section-head">
+      <h2>Project Portfolio</h2>
+      <span class="muted">Browse highlights from recent work. Click any tile to view more.</span>
+    </div>
+    <div class="grid reveal" id="portfolioGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <div class="modal-header">
+        <strong id="modalTitle">Project</strong>
+        <button class="modal-close" id="modalClose" aria-label="Close">Close ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-gallery">
+          <img id="modalImage" alt="Project image" />
+          <div class="modal-nav">
+            <button id="prevBtn" aria-label="Previous">◀</button>
+            <button id="nextBtn" aria-label="Next">▶</button>
+          </div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-info">
+          <span class="tag" id="modalTag">Category</span>
+          <h3 id="modalSubtitle">Subheading</h3>
+          <p class="muted" id="modalDesc">Description…</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px" id="modalMeta"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT (trust background applied via ::before) -->
+  <section id="about" class="container">
+    <div class="section-head">
+      <h2>About Us</h2>
+      <span class="muted">People, process, and purpose.</span>
+    </div>
+    <div class="about-wrap reveal">
+      <div class="about-card">
+        <p>We’re a craft-driven construction team focused on roofing, remodeling, general construction, and framing. Our approach blends modern project controls with hands-on leadership. We prioritize safety, communication, and clean worksites—so owners and GCs always know where the job stands.</p>
+        <div class="kpis">
+          <div class="kpi"><b>250+</b><span class="muted">Completed Projects</span></div>
+          <div class="kpi"><b>98%</b><span class="muted">On-time Milestones</span></div>
+          <div class="kpi"><b>15yr</b><span class="muted">Team Experience</span></div>
+          <div class="kpi"><b>OSHA</b><span class="muted">Trained Crews</span></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3 style="margin-top:0">Why choose us</h3>
+        <ul>
+          <li><b>Transparent process.</b> Photo logs, milestone updates, and clear change approval.</li>
+          <li><b>Quality materials.</b> We partner with top suppliers and stand behind manufacturer warranties.</li>
+          <li><b>Clean & safe jobsites.</b> Daily housekeeping, dust containment, and safety meetings.</li>
+          <li><b>Responsive communication.</b> You’ll always know the next step and who’s responsible.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <div class="section-head">
+      <h2>Contact Us</h2>
+      <span class="muted">Tell us about your project and we’ll follow up within one business day.</span>
+    </div>
+    <div class="contact-grid reveal">
+      <form id="contactForm" novalidate>
+        <div class="inline">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="John Smith" required minlength="2" />
+            <div class="error" id="err-name"></div>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            <div class="error" id="err-email"></div>
+          </div>
+        </div>
+        <div class="inline">
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="(555) 555-1234" pattern="^[0-9+()\-\s]{7,}$" />
+            <div class="error" id="err-phone"></div>
+          </div>
+          <div>
+            <label for="service">Service</label>
+            <select id="service" name="service" style="width:100%; background:#fff; border:1px solid #dfe3ea; border-radius:12px; padding:14px; color:var(--text)" required>
+              <option value="">Select a service…</option>
+              <option>Roofing</option>
+              <option>Remodeling</option>
+              <option>General Construction</option>
+              <option>Framing</option>
+            </select>
+            <div class="error" id="err-service"></div>
+          </div>
+        </div>
+        <label for="message">Project details</label>
+        <textarea id="message" name="message" placeholder="Tell us about scope, timeline, and location…" required minlength="20"></textarea>
+        <div class="error" id="err-message"></div>
+        <button class="btn btn-primary" type="submit">Send Request</button>
+        <div class="success" id="successMsg">Thanks! Your message has been queued. We’ll be in touch shortly.</div>
+      </form>
+
+      <div class="about-card" style="height:100%">
+        <h3 style="margin-top:0">HQ & Service Area</h3>
+        <p class="muted">Based in Michigan, serving the greater region with select travel for larger projects.</p>
+        <div class="stat-card" style="margin-top:10px"><div class="icon">📅</div><div><b>Available Mon–Fri</b><div class="muted">8:00 AM – 5:00 PM</div></div></div>
+        <div class="stat-card" style="margin-top:10px"><div class="icon">📞</div><div><b>(555) 123-4567</b><div class="muted">Call or text for urgent needs</div></div></div>
+        <div class="stat-card" style="margin-top:10px"><div class="icon">✉️</div><div><b>info@gvconstruction.example</b><div class="muted">We reply within 1 business day</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> GV Construction. All rights reserved.</div>
+      <div class="muted">Built with care — placeholder template.</div>
+    </div>
+  </footer>
+
+<script>
+  // Sticky nav
+  const nav=document.getElementById('nav');
+  function onScroll(){ if(window.scrollY>8) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  const burger=document.getElementById('burger'); const menu=document.getElementById('menu');
+  burger.addEventListener('click', ()=>{ const open=menu.classList.toggle('open'); burger.setAttribute('aria-expanded',open); });
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // Reveal
+  const io=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }); },{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Year
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Portfolio data
+  const projects = [
+    {
+      title: 'Standing Seam Roof — Lakeside Residence',
+      tag: 'Roofing',
+      subtitle: 'Tight tolerances, clean lines, 30-yr finish warranty.',
+      desc: 'Complete tear-off and installation of standing seam metal roof with custom flashing details and snow guards. Coordinated with solar install team for standoff layout.',
+      metrics: ['3,200 sq ft','Metal • Graphite','2 weeks'],
+      images: [
+        "imgs/gv_slide1.jpg",
+        "imgs/gv_slide2.jpg",
+        "imgs/gv_slide3.jpg"
+      ]
+    },
+    {
+      title: 'Kitchen + Great Room Remodel',
+      tag: 'Remodeling',
+      subtitle: 'Open-concept layout with engineered beam.',
+      desc: 'Removed load-bearing wall and installed LVL beam; new cabinetry, stone counters, lighting, and flooring. Dust containment with negative air, daily cleanups.',
+      metrics: ['8 weeks','Permit & inspections','Owner-occupied'],
+      images: [
+        "imgs/gv_slide2.jpg",
+        "imgs/gv_slide3.jpg",
+        "imgs/gv_slide1.jpg"
+      ]
+    },
+    {
+      title: 'Light Commercial TI — Retail Buildout',
+      tag: 'General Construction',
+      subtitle: 'Accelerated schedule in active center.',
+      desc: 'Converted grey shell into turnkey retail space. Coordinated MEP trades, storefront, and signage under an aggressive opening date.',
+      metrics: ['6 weeks','4,000 sq ft','Night work'],
+      images: [
+        "imgs/gv_slide3.jpg",
+        "imgs/gv_slide1.jpg",
+        "imgs/gv_slide2.jpg"
+      ]
+    },
+    {
+      title: 'Custom Timber Framing — Mountain Cabin',
+      tag: 'Framing',
+      subtitle: 'Precision joinery with exposed structure.',
+      desc: 'Fabricated and installed timber frame package with SIP roof, coordinating crane picks and weather windows at elevation.',
+      metrics: ['2,800 sq ft','Douglas fir','SIP roof'],
+      images: [
+        "imgs/gv_metal_roof.jpg",
+        "imgs/gv_timber.jpg",
+        "imgs/gv_metal_studs.jpg"
+      ]
+    },
+    {
+      title: 'Architectural Shingle Roof — Suburban Home',
+      tag: 'Roofing',
+      subtitle: 'Storm damage replacement with upgraded spec.',
+      desc: 'Insurance restoration upgraded to Class 4 impact shingles with ridge venting, ice & water shield, and new gutters/downspouts.',
+      metrics: ['2 days','Owens Corning','Class 4'],
+      images: [
+        "imgs/gv_timber.jpg",
+        "imgs/gv_metal_studs.jpg",
+        "imgs/gv_metal_roof.jpg"
+      ]
+    },
+    {
+      title: 'Whole-Home Refresh — Exterior & Deck',
+      tag: 'Remodeling',
+      subtitle: 'Siding, windows, and composite decking.',
+      desc: 'Removed failing siding, installed fiber-cement with proper flashing; upgraded windows and built a low-maintenance composite deck with lighting.',
+      metrics: ['Fiber-cement','Composite deck','8 weeks'],
+      images: [
+        "imgs/gv_metal_studs.jpg",
+        "imgs/gv_metal_roof.jpg",
+        "imgs/gv_timber.jpg"
+      ]
+    },
+  ];
+
+
+  // Render portfolio
+  const grid=document.getElementById('portfolioGrid');
+  grid.innerHTML=projects.map((p,i)=>`
+    <figure class="project" data-index="${i}" tabindex="0" role="button" aria-label="Open ${p.title}">
+      <img src="${p.images[0]}" alt="${p.title}" loading="lazy">
+      <figcaption class="cap"><b>${p.title}</b><span class="chip">${p.tag}</span></figcaption>
+    </figure>
+  `).join('');
+
+  // Modal
+  const modal=document.getElementById('modal');
+  const modalClose=document.getElementById('modalClose');
+  const modalTitle=document.getElementById('modalTitle');
+  const modalSubtitle=document.getElementById('modalSubtitle');
+  const modalDesc=document.getElementById('modalDesc');
+  const modalTag=document.getElementById('modalTag');
+  const modalImage=document.getElementById('modalImage');
+  const modalThumbs=document.getElementById('modalThumbs');
+  const modalMeta=document.getElementById('modalMeta');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+
+  let currentIndex=0,currentSlide=0;
+
+  function openModal(index){
+    currentIndex=index; currentSlide=0;
+    const p=projects[index];
+    modalTitle.textContent=p.title;
+    modalSubtitle.textContent=p.subtitle;
+    modalDesc.textContent=p.desc;
+    modalTag.textContent=p.tag;
+    modalMeta.innerHTML=p.metrics.map(m=>`<span class="chip">${m}</span>`).join('');
+    modalThumbs.innerHTML=p.images.map((src,idx)=>`<img src="${src}" alt="Thumb ${idx+1}" data-idx="${idx}" class="${idx===0?'active':''}">`).join('');
+    modalImage.src=p.images[0];
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  }
+  function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  function showSlide(dir){
+    const imgs=projects[currentIndex].images;
+    currentSlide=(currentSlide+dir+imgs.length)%imgs.length;
+    modalImage.src=imgs[currentSlide];
+    [...modalThumbs.children].forEach((img,i)=>img.classList.toggle('active',i===currentSlide));
+  }
+
+  grid.addEventListener('click',e=>{ const fig=e.target.closest('.project'); if(!fig) return; openModal(parseInt(fig.dataset.index)); });
+  grid.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ const fig=e.target.closest('.project'); if(fig){ e.preventDefault(); openModal(parseInt(fig.dataset.index)); } }});
+  modalClose.addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal.classList.contains('open')) closeModal(); });
+  prevBtn.addEventListener('click',()=>showSlide(-1));
+  nextBtn.addEventListener('click',()=>showSlide(1));
+  modalThumbs.addEventListener('click',e=>{ const t=e.target.closest('img'); if(!t) return; currentSlide=parseInt(t.dataset.idx); showSlide(0); });
+</script>
+</body>
+</html>
